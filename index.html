@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GBI - متابعة النظافة</title>
+<meta name="theme-color" content="#22965a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="متابعة النظافة">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f6f8; --card:#fff; --ink:#1e2228; --muted:#6e7680; --line:#dee2e7;
+  --green:#22965a; --green-bg:#e4f5ec; --red:#c42b2b; --red-bg:#fae8e8;
+  --amber:#b97909; --amber-bg:#fdf3e0; --gray-bg:#eef0f3;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{font-family:'Cairo',Tahoma,Arial,sans-serif; background:var(--bg); color:var(--ink); font-size:17px; line-height:1.6;}
+.wrap{max-width:520px; margin:0 auto; padding:0 14px 40px;}
+.wide{max-width:1150px; margin:0 auto; padding:0 20px 40px;}
+.topbar{background:var(--card); border-bottom:1px solid var(--line); padding:12px 0; margin-bottom:18px;}
+.topbar .wrap,.topbar .wide{display:flex; align-items:center; gap:12px; padding-top:0; padding-bottom:0;}
+.brand{font-weight:800; font-size:22px; letter-spacing:.5px;}
+.brand small{display:block; font-size:13px; color:var(--muted); font-weight:600;}
+.backbtn{border:1px solid var(--line); background:var(--card); border-radius:10px; padding:6px 14px; font-size:15px; cursor:pointer; font-family:inherit; color:var(--ink);}
+.card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; margin-bottom:14px;}
+.btn{display:block; width:100%; border:none; border-radius:12px; padding:15px; font-size:18px; font-weight:700; cursor:pointer; font-family:inherit; text-align:center;}
+.btn-green{background:var(--green); color:#fff;}
+.btn-outline{background:var(--card); border:2px solid var(--line); color:var(--ink);}
+.btn-outline-red{background:var(--card); border:2px solid var(--red); color:var(--red);}
+.btn[disabled]{opacity:.45; cursor:not-allowed;}
+.btn-sm{padding:9px 16px; font-size:15px; width:auto; display:inline-block;}
+input[type=text],input[type=password],input[type=date],textarea{
+  width:100%; border:2px solid var(--line); border-radius:12px; padding:13px 14px; font-size:17px; font-family:inherit; background:#fff; color:var(--ink);}
+input:focus,textarea:focus{outline:none; border-color:var(--green);}
+label{display:block; font-weight:700; margin:14px 0 6px;}
+.chip{display:inline-block; border-radius:999px; padding:3px 14px; font-size:14px; font-weight:700;}
+.chip-green{background:var(--green-bg); color:var(--green);}
+.chip-red{background:var(--red-bg); color:var(--red);}
+.chip-amber{background:var(--amber-bg); color:var(--amber);}
+.chip-gray{background:var(--gray-bg); color:var(--muted);}
+.row{display:flex; align-items:center; gap:10px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:13px 14px; margin-bottom:10px; cursor:pointer;}
+.row .nm{font-weight:700; flex:1;}
+.row .sub{font-size:13px; color:var(--muted); font-weight:400;}
+.dot{width:11px; height:11px; border-radius:50%; flex-shrink:0;}
+.groupcard{border-radius:16px; padding:20px; margin-bottom:12px; cursor:pointer; border:3px solid transparent;}
+.groupcard .big{font-size:34px; font-weight:800; line-height:1.2;}
+.groupcard .lbl{font-size:19px; font-weight:700;}
+.groupcard .cap{font-size:13px; margin-top:4px; opacity:.8;}
+.gc-green{background:var(--green-bg); color:var(--green);}
+.gc-amber{background:var(--amber-bg); color:var(--amber);}
+.gc-active-green{border-color:var(--green);}
+.gc-active-amber{border-color:var(--amber);}
+.photos{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+.phslot{border:2px dashed var(--line); border-radius:14px; min-height:170px; display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; background:#fbfcfd; overflow:hidden; padding:8px; text-align:center;}
+.phslot.full{border-style:solid; border-color:var(--green); padding:0;}
+.phslot img{width:100%; height:170px; object-fit:cover; display:block;}
+.phslot .cam{font-size:34px;}
+.phslot .t{font-weight:700; margin-top:6px;}
+.ansrow{display:flex; align-items:center; gap:10px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:10px;}
+.ansrow .it{flex:1; font-weight:600; font-size:16px;}
+.ansbtn{border:2px solid var(--line); background:#fff; border-radius:10px; padding:8px 18px; font-size:16px; font-weight:700; cursor:pointer; font-family:inherit; color:var(--muted);}
+.ansbtn.on-ok{background:var(--green); border-color:var(--green); color:#fff;}
+.ansbtn.on-no{background:var(--red); border-color:var(--red); color:#fff;}
+.banner{border-radius:12px; padding:13px 16px; font-weight:700; margin-bottom:14px;}
+.banner-red{background:var(--red-bg); color:var(--red);}
+.banner-amber{background:var(--amber-bg); color:var(--amber);}
+.muted{color:var(--muted);}
+.center{text-align:center;}
+.footer{text-align:center; color:var(--muted); font-size:13px; margin-top:28px;}
+.datenav{display:flex; align-items:center; gap:8px; margin-bottom:16px; flex-wrap:wrap;}
+.datenav .d{font-weight:800; font-size:19px;}
+.datenav input[type=date]{width:auto; padding:8px 10px;}
+.bigphoto{border-radius:14px; overflow:hidden; border:1px solid var(--line); background:#e9edf1;}
+.bigphoto img{width:100%; display:block;}
+.bigphoto .cap{padding:8px; font-weight:700; color:var(--muted); text-align:center; background:#fff;}
+table.rep{width:100%; border-collapse:collapse; background:#fff; font-size:15px;}
+table.rep th,table.rep td{border:1px solid var(--line); padding:9px 10px; text-align:right;}
+table.rep th{background:var(--gray-bg);}
+.toast{position:fixed; bottom:22px; right:50%; transform:translateX(50%); background:var(--ink); color:#fff; padding:11px 22px; border-radius:999px; font-weight:700; z-index:50; display:none;}
+.spin{display:inline-block; width:18px; height:18px; border:3px solid #fff; border-top-color:transparent; border-radius:50%; animation:sp 1s linear infinite; vertical-align:-3px;}
+@keyframes sp{to{transform:rotate(360deg);}}
+@media (min-width:900px){
+  .dashgrid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .photos-big{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+}
+@media print{
+  .noprint{display:none !important;}
+  body{background:#fff;}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<input type="file" id="cam" accept="image/*" capture="environment" style="display:none">
+<div class="toast" id="toast"></div>
+<script>
+'use strict';
+var API_URL = 'PASTE_APPS_SCRIPT_WEB_APP_URL_HERE';   /* الصق هنا رابط تطبيق الويب من Apps Script */
+var LIVE = API_URL.indexOf('https://script.google.com') === 0;
+
+var AR_D = {'0':'٠','1':'١','2':'٢','3':'٣','4':'٤','5':'٥','6':'٦','7':'٧','8':'٨','9':'٩'};
+function ar(s){ return String(s).replace(/[0-9]/g, function(c){ return AR_D[c]; }); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function fmtTime(hhmm){
+  if(!hhmm) return '';
+  var p = hhmm.split(':'), h = +p[0], m = p[1];
+  var suf = h >= 12 ? 'م' : 'ص'; h = h % 12; if (h === 0) h = 12;
+  return 'الساعة ' + ar(h + ':' + m) + ' ' + suf;
+}
+function todayCairo(){
+  return new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+}
+function hourCairo(){
+  return +new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hour:'2-digit',hour12:false}).format(new Date());
+}
+function toast(msg){
+  var t = document.getElementById('toast');
+  t.textContent = msg; t.style.display = 'block';
+  clearTimeout(t._tm); t._tm = setTimeout(function(){ t.style.display='none'; }, 2600);
+}
+function el(id){ return document.getElementById(id); }
+function go(h){ location.hash = h; }
+
+var DEFAULT_AREAS = [
+  {id:'1',name:'غرفة مدير ١',items:['تفريغ سلات القمامة','تنظيف الأرضيات ومسحها','تنظيف الأسطح والمكاتب','تعقيم مقابض الأبواب ونقاط التلامس']},
+  {id:'2',name:'غرفة مدير ٢',items:['تفريغ سلات القمامة','تنظيف الأرضيات ومسحها','تنظيف الأسطح والمكاتب','تعقيم مقابض الأبواب ونقاط التلامس']},
+  {id:'3',name:'غرفة مدير ٣',items:['تفريغ سلات القمامة','تنظيف الأرضيات ومسحها','تنظيف الأسطح والمكاتب','تعقيم مقابض الأبواب ونقاط التلامس']},
+  {id:'4',name:'غرفة مدير ٤',items:['تفريغ سلات القمامة','تنظيف الأرضيات ومسحها','تنظيف الأسطح والمكاتب','تعقيم مقابض الأبواب ونقاط التلامس']},
+  {id:'5',name:'الطرق',items:['كنس الطرق وإزالة الأتربة','تفريغ سلات القمامة','إزالة المخلفات والعوائق','مسح الأرضيات عند الحاجة']},
+  {id:'6',name:'الحمام',items:['تفريغ سلات القمامة','تنظيف وتعقيم المراحيض والأحواض','مسح الأرضيات وتجفيفها','تعبئة الصابون والمناديل']},
+  {id:'7',name:'اللوكر',items:['تفريغ سلات القمامة','تنظيف الأرضيات','مسح الخزائن من الخارج','ترتيب المكان وإزالة المخلفات']},
+  {id:'8',name:'أخرى',items:['تفريغ سلات القمامة','تنظيف الأرضيات','مسح الأسطح']}
+];
+var DEFAULT_SETTINGS = {cutoff_hour:'10', shift1_start:'8:30', shift1_end:'10:30', shift2_start:'15:00', shift2_end:'16:00'};
+var DEFAULT_USERS = [
+  {name:'عبدالله احمد', pass:'2468', role:'manager'},
+  {name:'عصام الفيشاوي', pass:'2468', role:'manager'},
+  {name:'احمد عيد', pass:'2468', role:'worker'},
+  {name:'محمد علي', pass:'2468', role:'worker'}
+];
+
+var Store;
+if (LIVE) {
+  Store = {
+    config: function(){ return fetch(API_URL + '?action=config').then(function(r){ return r.json(); }); },
+    day: function(d){ return fetch(API_URL + '?action=day&date=' + d).then(function(r){ return r.json(); }); },
+    post: function(body){ return fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(body)}).then(function(r){ return r.json(); }); },
+    photoUrl: function(id){ return id ? ('https://drive.google.com/thumbnail?id=' + id + '&sz=w1200') : ''; }
+  };
+} else {
+  var demoDay = function(d){ try { return JSON.parse(localStorage.getItem('nzf_day_' + d) || '{}'); } catch(e){ return {}; } };
+  var demoSave = function(d, data){ localStorage.setItem('nzf_day_' + d, JSON.stringify(data)); };
+  Store = {
+    config: function(){ return Promise.resolve({areas: DEFAULT_AREAS, settings: DEFAULT_SETTINGS, users: DEFAULT_USERS}); },
+    day: function(d){
+      var data = demoDay(d), out = [];
+      Object.keys(data).forEach(function(k){ out.push(data[k]); });
+      return Promise.resolve({date:d, reports:out});
+    },
+    post: function(b){
+      var data = demoDay(b.date);
+      var key = (b.shift || '1') + ':' + b.area_id;
+      var cur = data[key] || {date:b.date, shift:(b.shift || '1'), area_id:b.area_id, area_name:b.area_name, worker:'', status:'none', time:'', answers:[], wrong:[], before:'', after:'', note:''};
+      var t = new Date(); var hh = ('0'+t.getHours()).slice(-2), mm = ('0'+t.getMinutes()).slice(-2);
+      if (b.action === 'start') { if (cur.status !== 'done') { cur.status = 'started'; cur.worker = b.worker; cur.time = hh+':'+mm; } }
+      if (b.action === 'submit') {
+        cur.status = 'done'; cur.worker = b.worker; cur.time = hh+':'+mm;
+        cur.answers = b.answers; cur.wrong = b.answers.filter(function(a){return !a.ok;}).map(function(a){return a.item;});
+        cur.before = b.before; cur.after = b.after;
+      }
+      if (b.action === 'reject') { cur.status = 'rejected'; if (b.note) cur.note = b.note; }
+      if (b.action === 'note') { cur.note = b.note || ''; }
+      data[key] = cur; demoSave(b.date, data);
+      return Promise.resolve({ok:true});
+    },
+    photoUrl: function(id){ return id || ''; }
+  };
+}
+
+var CFG = null;
+var curDate = todayCairo();
+var dashOpen = '';
+var AREA_STATE = {};
+var curShift = (function(){ var h = hourCairo(); return h < 12 ? '1' : '2'; })();
+
+function shiftSetting(key, dflt){ return (CFG && CFG.settings && CFG.settings[key]) || dflt; }
+function shiftLabel(s){
+  return s === '1'
+    ? 'الفترة الأولى (' + ar(shiftSetting('shift1_start','8:30')) + ' إلى ' + ar(shiftSetting('shift1_end','10:30')) + ' ص)'
+    : 'الفترة التانية (' + ar(shiftSetting('shift2_start','15:00')) + ' إلى ' + ar(shiftSetting('shift2_end','16:00')) + ' م)';
+}
+function shiftEndPassed(s){
+  var end = shiftSetting(s === '1' ? 'shift1_end' : 'shift2_end', s === '1' ? '10:30' : '16:00').split(':');
+  var now = new Date();
+  var nowMin = +(new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',hour12:false}).format(now).replace(':','')) ;
+  return nowMin > +(end[0] + end[1]);
+}
+function shiftToggle(fn){
+  return '<div style="display:flex; gap:8px; margin-bottom:14px">' +
+    '<button class="btn btn-sm ' + (curShift === '1' ? 'btn-green' : 'btn-outline') + '" style="flex:1" onclick="setShift(\'1\',' + fn + ')">' + shiftLabel('1') + '</button>' +
+    '<button class="btn btn-sm ' + (curShift === '2' ? 'btn-green' : 'btn-outline') + '" style="flex:1" onclick="setShift(\'2\',' + fn + ')">' + shiftLabel('2') + '</button></div>';
+}
+function setShift(s, fn){ curShift = s; fn(); }
+
+function currentUser(){ try { return JSON.parse(localStorage.getItem('nzf_user') || 'null'); } catch(e){ return null; } }
+function workerName(){ var u = currentUser(); return u ? u.name : ''; }
+function logout(){ localStorage.removeItem('nzf_user'); go('#/'); route(); }
+function areaById(id){
+  for (var i=0;i<CFG.areas.length;i++) if (CFG.areas[i].id === String(id)) return CFG.areas[i];
+  return null;
+}
+function statusOf(reports, areaId, shift){
+  for (var i=0;i<reports.length;i++) if (reports[i].area_id === String(areaId) && (!shift || String(reports[i].shift || '1') === shift)) return reports[i];
+  return null;
+}
+function classify(reports, shift){
+  var done = [], pending = [];
+  if (!shift) shift = curShift;
+  reports = reports.filter(function(r){ return String(r.shift || '1') === shift; });
+  CFG.areas.forEach(function(a){
+    var r = statusOf(reports, a.id);
+    var st = r ? r.status : 'none';
+    var wrong = r ? (r.wrong||[]).length : 0;
+    var rec = {area:a, rep:r, st:st, wrong:wrong};
+    if (st === 'done' && wrong === 0) done.push(rec); else pending.push(rec);
+  });
+  return {done:done, pending:pending};
+}
+function chipFor(rec){
+  if (rec.st === 'done') return rec.wrong > 0 ? '<span class="chip chip-red">بند غلط</span>' : '<span class="chip chip-green">تم التنظيف</span>';
+  if (rec.st === 'started') return '<span class="chip chip-amber">قيد التنفيذ</span>';
+  if (rec.st === 'rejected') return '<span class="chip chip-red">مطلوب إعادة</span>';
+  return '<span class="chip chip-gray">لم تُنظف بعد</span>';
+}
+function dotColor(rec){
+  if (rec.st === 'done') return rec.wrong > 0 ? 'var(--red)' : 'var(--green)';
+  if (rec.st === 'started') return 'var(--amber)';
+  if (rec.st === 'rejected') return 'var(--red)';
+  return 'var(--muted)';
+}
+function topbar(title, back){
+  return '<div class="topbar noprint"><div class="wrap">' +
+    (back ? '<button class="backbtn" onclick="go(\'' + back + '\')">رجوع</button>' : '') +
+    '<div class="brand">GBI<small>' + esc(title) + '</small></div></div></div>';
+}
+
+/* ---------- شاشة الدخول ---------- */
+function renderGate(){
+  el('app').innerHTML =
+    '<div style="min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px 16px; box-sizing:border-box; background:linear-gradient(160deg, #eaf5ee 0%, #f6f8f7 55%)">' +
+    '<div style="width:100%; max-width:400px; background:#fff; border-radius:22px; box-shadow:0 10px 34px rgba(20,80,45,.13); padding:34px 26px 26px; text-align:center">' +
+    '<div style="width:84px; height:84px; margin:0 auto 14px; border-radius:24px; background:var(--green); display:flex; align-items:center; justify-content:center; font-size:44px; box-shadow:0 6px 16px rgba(22,110,60,.35)">🧹</div>' +
+    '<div style="font-size:30px; font-weight:900; letter-spacing:1px; color:var(--green)">GBI</div>' +
+    '<div style="font-size:16px; color:var(--muted); margin:2px 0 26px">برنامج متابعة النظافة</div>' +
+    '<div style="text-align:right">' +
+    '<label>اسم المستخدم</label>' +
+    '<select id="loginrole" style="width:100%; border:2px solid var(--line); border-radius:12px; padding:13px 14px; font-size:17px; font-family:inherit; background:#fff">' +
+    '<option value="manager">مدير عام</option><option value="worker">عامل نظافة</option></select>' +
+    '<label>كلمة السر</label>' +
+    '<input type="text" id="loginpass" lang="ar" autocomplete="off">' +
+    '</div>' +
+    '<div style="height:18px"></div>' +
+    '<button class="btn btn-green" style="padding:15px" onclick="tryLogin()">دخول</button>' +
+    '<button class="btn btn-outline" id="installbtn" style="display:none; margin-top:10px; padding:12px" onclick="installApp()">تثبيت التطبيق على الموبايل</button>' +
+    '</div>' +
+    '<div class="footer" style="margin-top:22px">GBI - متابعة النظافة</div></div>';
+}
+function tryLogin(){
+  var role = el('loginrole').value, n = el('loginpass').value.trim().replace(/\s+/g, ' ');
+  var users = CFG.users || [];
+  for (var i = 0; i < users.length; i++) {
+    if (users[i].name === n && users[i].role === role) {
+      localStorage.setItem('nzf_user', JSON.stringify({name: users[i].name, role: users[i].role}));
+      setupPush(users[i]);
+      go(users[i].role === 'manager' ? '#/dash' : '#/worker'); route();
+      return;
+    }
+  }
+  toast('الاسم غير صحيح أو لا يناسب نوع الدخول المختار');
+}
+function renderRole(){
+  var u = currentUser();
+  if (u) return go(u.role === 'manager' ? '#/dash' : '#/worker');
+  renderGate();
+}
+
+/* ---------- شاشة العامل ---------- */
+function renderWorker(){
+  Store.day(curDate).then(function(res){
+    var c = classify(res.reports);
+    var name = workerName();
+    var html = topbar('متابعة النظافة - العامل') + '<div class="wrap">';
+    c.pending.filter(function(r){ return r.st === 'rejected'; }).forEach(function(r){
+      html += '<div class="banner banner-red">مطلوب إعادة: ' + esc(r.area.name) +
+        (r.rep && r.rep.note ? '<div style="font-weight:400">ملاحظة المشرف: ' + esc(r.rep.note) + '</div>' : '') + '</div>';
+    });
+    html += '<div style="display:flex; align-items:center; gap:8px; margin-bottom:12px">' +
+      '<div style="flex:1"><b>مناطق اليوم</b><div class="muted" style="font-size:13px">' + esc(name) + '</div></div>' +
+      '<button class="btn btn-outline btn-sm" onclick="renderWorker()">تحديث</button>' +
+      '<button class="btn btn-outline btn-sm" onclick="logout()">خروج</button></div>' +
+      shiftToggle('renderWorker');
+    c.pending.concat(c.done).forEach(function(r){
+      var sub = '';
+      if (r.rep && r.rep.worker) sub = esc(r.rep.worker) + (r.rep.time ? '، ' + fmtTime(r.rep.time) : '');
+      html += '<div class="row" onclick="go(\'#/area/' + r.area.id + '\')">' +
+        '<span class="dot" style="background:' + dotColor(r) + '"></span>' +
+        '<div class="nm">' + esc(r.area.name) + (sub ? '<div class="sub">' + sub + '</div>' : '') + '</div>' +
+        chipFor(r) + '</div>';
+    });
+    html += '<div class="footer">GBI - متابعة النظافة</div></div>';
+    el('app').innerHTML = html;
+  });
+}
+
+/* ---------- شاشة المنطقة (تصوير + بنود) ---------- */
+function renderArea(id){
+  var a = areaById(id);
+  if (!a) { go('#/worker'); return; }
+  AREA_STATE = {id:a.id, name:a.name, before:'', after:'', ans:{}};
+  Store.post({action:'start', date:curDate, shift:curShift, area_id:a.id, area_name:a.name, worker:workerName()}).then(function(){
+    var html = topbar('متابعة النظافة', '#/worker') + '<div class="wrap">';
+    html += '<div style="font-size:21px; font-weight:800; margin-bottom:2px">' + esc(a.name) + '</div>' +
+      '<div class="muted" style="margin-bottom:14px">صوّر قبل وبعد، ثم أجب على كل البنود</div>';
+    html += '<div class="photos">' +
+      '<div class="phslot" id="slot-before" onclick="pickPhoto(\'before\')"><div class="cam">📷</div><div class="t">صورة قبل التنظيف</div></div>' +
+      '<div class="phslot" id="slot-after" onclick="pickPhoto(\'after\')"><div class="cam">📷</div><div class="t">صورة بعد التنظيف</div></div>' +
+      '</div><div style="height:16px"></div>';
+    html += '<label>قائمة المهام</label>';
+    a.items.forEach(function(it, i){
+      html += '<div class="ansrow"><div class="it">' + esc(it) + '</div>' +
+        '<button class="ansbtn" id="ok-' + i + '" onclick="setAns(' + i + ',true)">صح</button>' +
+        '<button class="ansbtn" id="no-' + i + '" onclick="setAns(' + i + ',false)">غلط</button></div>';
+    });
+    html += '<div style="height:8px"></div>' +
+      '<button class="btn btn-green" id="submitbtn" onclick="submitReport()">إرسال التقرير</button>' +
+      '<div class="footer">GBI - متابعة النظافة</div></div>';
+    el('app').innerHTML = html;
+  });
+}
+var PHOTO_SLOT = '';
+function pickPhoto(slot){
+  PHOTO_SLOT = slot;
+  var cam = el('cam'); cam.value = ''; cam.click();
+}
+function setAns(i, ok){
+  AREA_STATE.ans[i] = ok;
+  el('ok-' + i).className = 'ansbtn' + (ok ? ' on-ok' : '');
+  el('no-' + i).className = 'ansbtn' + (!ok ? ' on-no' : '');
+}
+function setPhotoUrl(slot, url){
+  AREA_STATE[slot] = url;
+  var s = el('slot-' + slot);
+  s.className = 'phslot full';
+  s.innerHTML = '<img src="' + url + '" alt="">';
+}
+function submitReport(){
+  var a = areaById(AREA_STATE.id);
+  if (!AREA_STATE.before || !AREA_STATE.after) { toast('صورتا قبل وبعد مطلوبتان'); return; }
+  var answers = [];
+  for (var i = 0; i < a.items.length; i++) {
+    if (!(i in AREA_STATE.ans)) { toast('أجب على كل البنود'); return; }
+    answers.push({item: a.items[i], ok: AREA_STATE.ans[i]});
+  }
+  var btn = el('submitbtn');
+  btn.disabled = true; btn.innerHTML = '<span class="spin"></span> جاري الإرسال...';
+  Store.post({action:'submit', date:curDate, shift:curShift, area_id:a.id, area_name:a.name, worker:workerName(),
+              answers:answers, before:AREA_STATE.before, after:AREA_STATE.after})
+  .then(function(){
+    el('app').innerHTML = topbar('متابعة النظافة') +
+      '<div class="wrap"><div class="card center" style="margin-top:60px">' +
+      '<div style="font-size:44px; color:var(--green); font-weight:800">✓</div>' +
+      '<div style="font-size:20px; font-weight:800; color:var(--green)">تم إرسال التقرير بنجاح</div>' +
+      '<div class="muted" style="margin:6px 0 16px">' + esc(a.name) + '</div>' +
+      '<button class="btn btn-green" onclick="go(\'#/worker\')">عودة للقائمة</button></div></div>';
+  })
+  .catch(function(){
+    btn.disabled = false; btn.textContent = 'إرسال التقرير';
+    toast('تعذر الإرسال، تحقق من الاتصال وحاول مرة أخرى');
+  });
+}
+
+/* ---------- التقاط الصورة وتصغيرها ---------- */
+el('cam').addEventListener('change', function(ev){
+  var f = ev.target.files && ev.target.files[0];
+  if (!f) return;
+  var rd = new FileReader();
+  rd.onload = function(){
+    var img = new Image();
+    img.onload = function(){
+      var max = 1280, w = img.width, h = img.height;
+      if (w > max || h > max) { var k = max / Math.max(w,h); w = Math.round(w*k); h = Math.round(h*k); }
+      var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      cv.getContext('2d').drawImage(img, 0, 0, w, h);
+      setPhotoUrl(PHOTO_SLOT, cv.toDataURL('image/jpeg', 0.8));
+    };
+    img.src = rd.result;
+  };
+  rd.readAsDataURL(f);
+});
+
+/* ---------- لوحة المشرف ---------- */
+function renderDash(){
+  Store.day(curDate).then(function(res){
+    var c = classify(res.reports);
+    var isToday = curDate === todayCairo();
+    var html = topbar('متابعة النظافة - المشرف') + '<div class="wide">';
+    html += '<div class="datenav noprint">' +
+      '<button class="backbtn" onclick="shiftDate(-1)">‹ السابق</button>' +
+      '<span class="d">' + (isToday ? 'تقارير اليوم' : 'تقارير يوم ' + ar(curDate)) + '</span>' +
+      '<button class="backbtn" onclick="shiftDate(1)">التالي ›</button>' +
+      '<input type="date" value="' + curDate + '" onchange="pickDate(this.value)">' +
+      '<button class="btn btn-outline btn-sm" onclick="go(\'#/report\')">التقرير اليومي PDF</button>' +
+      '<button class="btn btn-outline btn-sm" onclick="renderDash()">تحديث</button>' +
+      '<button class="btn btn-outline btn-sm" onclick="logout()">خروج</button></div>' +
+      shiftToggle('renderDash');
+    if (isToday && shiftEndPassed(curShift) && c.pending.length > 0) {
+      html += '<div class="banner banner-amber">تنبيه: ' + ar(c.pending.length) + ' مناطق لم تُنظف بعد في ' + (curShift === '1' ? 'الفترة الأولى' : 'الفترة التانية') + ' (انتهت ' + fmtTime(shiftSetting(curShift === '1' ? 'shift1_end' : 'shift2_end', '')) + ')</div>';
+    }
+    html += '<div class="dashgrid">' +
+      groupCard('done', 'تم التنظيف', c.done.length, 'gc-green', 'gc-active-green') +
+      groupCard('pending', 'لم تُنظف بعد', c.pending.length, 'gc-amber', 'gc-active-amber') +
+      '</div>';
+    var openList = dashOpen === 'done' ? c.done : (dashOpen === 'pending' ? c.pending : null);
+    if (openList) {
+      if (!openList.length) html += '<div class="muted center" style="padding:14px">لا توجد مناطق هنا بعد</div>';
+      openList.forEach(function(r){
+        var sub = '';
+        if (r.rep && r.rep.worker) sub = esc(r.rep.worker) + (r.rep.time ? '، ' + fmtTime(r.rep.time) : '');
+        html += '<div class="row" onclick="go(\'#/detail/' + r.area.id + '\')">' +
+          '<span class="dot" style="background:' + dotColor(r) + '"></span>' +
+          '<div class="nm">' + esc(r.area.name) + (sub ? '<div class="sub">' + sub + '</div>' : '') + '</div>' +
+          chipFor(r) + '</div>';
+      });
+    }
+    html += '<div class="footer">GBI - متابعة النظافة</div></div>';
+    el('app').innerHTML = html;
+  });
+}
+function groupCard(key, label, n, cls, act){
+  var active = dashOpen === key;
+  return '<div class="groupcard ' + cls + (active ? ' ' + act : '') + '" onclick="toggleGroup(\'' + key + '\')">' +
+    '<div class="big">' + ar(n) + '</div><div class="lbl">' + label + '</div>' +
+    '<div class="cap">' + (active ? 'المعروضة الآن' : 'اضغط لعرض المناطق') + '</div></div>';
+}
+function toggleGroup(k){ dashOpen = (dashOpen === k) ? '' : k; renderDash(); }
+function shiftDate(d){
+  var p = curDate.split('-'), dt = new Date(+p[0], +p[1]-1, +p[2]);
+  dt.setDate(dt.getDate() + d);
+  curDate = dt.getFullYear() + '-' + ('0'+(dt.getMonth()+1)).slice(-2) + '-' + ('0'+dt.getDate()).slice(-2);
+  dashOpen = ''; renderDash();
+}
+function pickDate(v){ if (v) { curDate = v; dashOpen = ''; renderDash(); } }
+
+/* ---------- تفاصيل منطقة (للمشرف) ---------- */
+function renderDetail(id){
+  var a = areaById(id);
+  if (!a) { go('#/dash'); return; }
+  Store.day(curDate).then(function(res){
+    var r = statusOf(res.reports, id, curShift) || {status:'none', answers:[], wrong:[], note:'', worker:'', time:'', before_id:'', after_id:'', before:'', after:''};
+    var wrong = r.wrong || [];
+    var beforeSrc = LIVE ? Store.photoUrl(r.before_id) : r.before;
+    var afterSrc  = LIVE ? Store.photoUrl(r.after_id)  : r.after;
+    var html = topbar('متابعة النظافة - المشرف', '#/dash') + '<div class="wrap">';
+    html += '<div style="display:flex; align-items:center; gap:10px; margin-bottom:2px">' +
+      '<div style="flex:1; font-size:21px; font-weight:800">' + esc(a.name) + '</div>' +
+      chipFor({st:r.status, wrong:wrong.length}) + '</div>';
+    html += '<div class="muted" style="margin-bottom:14px">' +
+      (r.worker ? esc(r.worker) + (r.time ? '، ' + fmtTime(r.time) : '') : 'لم يبدأ أحد بعد') + '</div>';
+    if (r.status === 'rejected') {
+      html += '<div class="banner banner-red">تم طلب إعادة تنظيف هذه المنطقة' + (r.note ? ' - ملاحظتك: ' + esc(r.note) : '') + '</div>';
+    }
+    if (beforeSrc || afterSrc) {
+      html += '<div class="photos photos-big">' +
+        '<div class="bigphoto">' + (beforeSrc ? '<a href="' + beforeSrc + '" target="_blank"><img src="' + beforeSrc + '" alt="قبل"></a>' : '') + '<div class="cap">قبل</div></div>' +
+        '<div class="bigphoto">' + (afterSrc ? '<a href="' + afterSrc + '" target="_blank"><img src="' + afterSrc + '" alt="بعد"></a>' : '') + '<div class="cap">بعد</div></div></div>' +
+        '<div style="height:14px"></div>';
+    }
+    if (wrong.length) {
+      html += '<div class="banner banner-red">مهام لم تُنفذ - ' + ar(wrong.length) +
+        '<div style="font-weight:400">' + wrong.map(esc).join('، ') + '</div></div>';
+    }
+    if ((r.answers || []).length) {
+      html += '<label>قائمة المهام</label>';
+      r.answers.forEach(function(an){
+        html += '<div class="ansrow"><div class="it">' + esc(an.item) + '</div>' +
+          (an.ok ? '<span class="chip chip-green">صح</span>' : '<span class="chip chip-red">غلط</span>') + '</div>';
+      });
+    }
+    html += '<div class="card noprint" style="margin-top:16px"><label>ملاحظة المشرف</label>' +
+      '<textarea id="snote" rows="2" placeholder="اكتب ملاحظة للعامل أو للتقرير">' + esc(r.note || '') + '</textarea>' +
+      '<div style="height:10px"></div>' +
+      '<div style="display:flex; gap:10px; flex-wrap:wrap">' +
+      '<button class="btn btn-outline btn-sm" onclick="saveNote(\'' + a.id + '\')">حفظ الملاحظة</button>' +
+      '<button class="btn btn-outline-red btn-sm" onclick="rejectArea(\'' + a.id + '\')">طلب إعادة التنظيف</button>' +
+      '</div></div>';
+    html += '<div class="footer">GBI - متابعة النظافة</div></div>';
+    el('app').innerHTML = html;
+  });
+}
+function saveNote(id){
+  var note = el('snote').value.trim();
+  Store.post({action:'note', date:curDate, shift:curShift, area_id:id, area_name:areaById(id).name, note:note})
+    .then(function(){ toast('تم حفظ الملاحظة'); });
+}
+function rejectArea(id){
+  var note = el('snote').value.trim();
+  if (!confirm('طلب إعادة تنظيف ' + areaById(id).name + '؟ سيظهر للعامل تنبيه بالإعادة.')) return;
+  Store.post({action:'reject', date:curDate, shift:curShift, area_id:id, area_name:areaById(id).name, note:note})
+    .then(function(){ toast('تم طلب الإعادة'); renderDetail(id); });
+}
+
+/* ---------- التقرير اليومي (طباعة / PDF) ---------- */
+function renderReport(){
+  Store.day(curDate).then(function(res){
+    var html = '<div class="wide" style="padding-top:24px">';
+    html += '<div class="noprint" style="margin-bottom:14px; display:flex; gap:8px">' +
+      '<button class="backbtn" onclick="go(\'#/dash\')">رجوع</button>' +
+      '<button class="btn btn-green btn-sm" onclick="window.print()">طباعة / حفظ PDF</button></div>';
+    html += '<div class="center" style="margin-bottom:16px">' +
+      '<div style="font-weight:800; font-size:22px">GBI - متابعة النظافة</div>' +
+      '<div style="font-size:17px">التقرير اليومي - ' + ar(curDate) + '</div></div>';
+    ['1','2'].forEach(function(s){
+      var c = classify(res.reports, s);
+      html += '<div style="font-weight:800; margin:10px 0 6px">' + shiftLabel(s) + ' - تم التنظيف ' + ar(c.done.length) + ' من ' + ar(CFG.areas.length) + ' مناطق</div>';
+      html += '<table class="rep"><tr><th>المنطقة</th><th>الحالة</th><th>العامل</th><th>الوقت</th><th>مهام لم تُنفذ</th><th>ملاحظة المشرف</th></tr>';
+      c.done.concat(c.pending).forEach(function(r){
+        var rep = r.rep || {};
+        var stTxt = r.st === 'done' ? (r.wrong ? 'بند غلط' : 'تم التنظيف') :
+                    r.st === 'started' ? 'قيد التنفيذ' :
+                    r.st === 'rejected' ? 'مطلوب إعادة' : 'لم تُنظف بعد';
+        html += '<tr><td>' + esc(r.area.name) + '</td><td>' + stTxt + '</td>' +
+          '<td>' + esc(rep.worker || '-') + '</td><td>' + (rep.time ? fmtTime(rep.time) : '-') + '</td>' +
+          '<td>' + (r.wrong ? esc((rep.wrong||[]).join('، ')) : '-') + '</td>' +
+          '<td>' + esc(rep.note || '-') + '</td></tr>';
+      });
+      html += '</table>';
+    });
+    html += '</div>';
+    el('app').innerHTML = html;
+  });
+}
+
+/* ---------- إشعارات الموبايل (Firebase) والتثبيت ---------- */
+var PUSH_STARTED = false;
+function loadScript(src){
+  return new Promise(function(res, rej){
+    var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s);
+  });
+}
+function setupPush(user){
+  if (PUSH_STARTED || !LIVE) return;
+  if (!user || user.role !== 'manager') return;
+  if (!('serviceWorker' in navigator) || !('Notification' in window)) return;
+  var fb = (CFG && CFG.firebase) || {};
+  if (!fb.apiKey || !fb.vapidKey) return;
+  PUSH_STARTED = true;
+  loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js')
+  .then(function(){ return loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js'); })
+  .then(function(){ return navigator.serviceWorker.register('sw.js'); })
+  .then(function(reg){
+    firebase.initializeApp(fb);
+    var messaging = firebase.messaging();
+    messaging.onMessage(function(p){
+      var n = p.notification || {};
+      toast(n.title ? (n.title + (n.body ? ' - ' + n.body : '')) : 'تنبيه جديد');
+      if (location.hash.indexOf('#/dash') === 0) renderDash();
+    });
+    var save = function(){
+      return messaging.getToken({vapidKey: fb.vapidKey, serviceWorkerRegistration: reg})
+        .then(function(token){ if (token) return Store.post({action:'register', token: token, name: user.name}); });
+    };
+    if (Notification.permission === 'granted') return save();
+    return Notification.requestPermission().then(function(perm){ if (perm === 'granted') return save(); });
+  })
+  .catch(function(){ PUSH_STARTED = false; });
+}
+var DEFERRED_INSTALL = null;
+window.addEventListener('beforeinstallprompt', function(e){
+  e.preventDefault();
+  DEFERRED_INSTALL = e;
+  var b = el('installbtn'); if (b) b.style.display = 'block';
+});
+function installApp(){
+  if (!DEFERRED_INSTALL) return;
+  DEFERRED_INSTALL.prompt();
+  DEFERRED_INSTALL = null;
+}
+
+/* ---------- التوجيه ---------- */
+function route(){
+  var h = location.hash || '#/';
+  var u = currentUser();
+  if (!u) { renderGate(); return; }
+  setupPush(u);
+  if (h.indexOf('#/worker') === 0 || h.indexOf('#/area/') === 0) {
+    if (u.role !== 'worker') { go('#/dash'); return; }
+    if (h.indexOf('#/area/') === 0) return renderArea(h.split('/')[2]);
+    return renderWorker();
+  }
+  if (h.indexOf('#/dash') === 0 || h.indexOf('#/detail/') === 0 || h.indexOf('#/report') === 0) {
+    if (u.role !== 'manager') { go('#/worker'); return; }
+    if (h.indexOf('#/detail/') === 0) return renderDetail(h.split('/')[2]);
+    if (h.indexOf('#/report') === 0) return renderReport();
+    return renderDash();
+  }
+  renderRole();
+}
+window.addEventListener('hashchange', route);
+Store.config().then(function(cfg){ CFG = cfg; route(); });
+</script>
+</body>
+</html>
